@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 style="margin-bottom: 2rem;">Resultados para "{{ consulta }}"</h2>
+
+{% if resultados %}
+    <div class="movie-grid">
+        {% for filme in resultados %}
+        <div class="movie-card">
+            {% if filme.poster_path %}
+                <img src="https://image.tmdb.org/t/p/w500{{ filme.poster_path }}" alt="{{ filme.title }}" class="movie-poster">
+            {% else %}
+                <div class="movie-poster" style="display: flex; align-items: center; justify-content: center; background: #222;">
+                    <i class="fa-solid fa-image" style="font-size: 3rem; color: #444;"></i>
+                </div>
+            {% endif %}
+            
+            <div class="movie-actions">
+                <form action="{{ url_for('adicionar') }}" method="POST">
+                    <input type="hidden" name="tmdb_id" value="{{ filme.id }}">
+                    <button type="submit" class="action-btn" title="Adicionar à lista">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="movie-info">
+                <h3 class="movie-title" title="{{ filme.title }}">{{ filme.title }}</h3>
+                <div class="movie-meta">
+                    <span>{{ filme.release_date[:4] if filme.release_date else 'N/A' }}</span>
+                    <span class="rating"><i class="fa-solid fa-star"></i> {{ filme.vote_average }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state" style="text-align: center; padding: 4rem; background: var(--bg-card); border-radius: 1.5rem; border: 1px solid var(--glass-border);">
+        <p style="color: var(--text-muted);">Nenhum resultado encontrado para sua pesquisa.</p>
+    </div>
+{% endif %}
+{% endblock %}

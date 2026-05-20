@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-value">{{ estatisticas.quantidade }}</span>
+        <span class="stat-label">Filmes Assistidos</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ estatisticas.tempo_total }}</span>
+        <span class="stat-label">Minutos em Tela</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ estatisticas.nota_media }}</span>
+        <span class="stat-label">Nota Média</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ estatisticas.genero_favorito }}</span>
+        <span class="stat-label">Gênero Favorito</span>
+    </div>
+</div>
+
+<div class="export-section">
+    <a href="{{ url_for('excel') }}" class="btn btn-secondary"><i class="fa-solid fa-file-excel"></i> Exportar Excel</a>
+    <a href="{{ url_for('pdf') }}" class="btn btn-secondary"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</a>
+</div>
+
+<h2 style="margin-bottom: 2rem;">Minha Watchlist</h2>
+
+{% if watchlist %}
+    <div class="movie-grid">
+        {% for filme in watchlist %}
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500{{ filme.caminho_poster }}" alt="{{ filme.titulo }}" class="movie-poster">
+            <div class="movie-actions">
+                <a href="{{ url_for('remover', id=filme.id) }}" class="action-btn" title="Remover da lista">
+                    <i class="fa-solid fa-trash"></i>
+                </a>
+            </div>
+            <div class="movie-info">
+                <h3 class="movie-title" title="{{ filme.titulo }}">{{ filme.titulo }}</h3>
+                <div class="movie-meta">
+                    <span>{{ filme.data_lancamento[:4] if filme.data_lancamento else 'N/A' }}</span>
+                    <span class="rating"><i class="fa-solid fa-star"></i> {{ filme.nota_media }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state" style="text-align: center; padding: 4rem; background: var(--bg-card); border-radius: 1.5rem; border: 1px dashed var(--glass-border);">
+        <i class="fa-solid fa-film" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+        <p style="color: var(--text-muted);">Sua lista está vazia. Pesquise filmes acima para começar!</p>
+    </div>
+{% endif %}
+{% endblock %}
